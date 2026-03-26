@@ -66,18 +66,16 @@ function findeaster(year) {   // return month, day of easter; valid for year ≥
   return [n, p+1];
 }
 
-function fullMoonAfterEquinox(eqxdaymonth, year) {
-  var fullmoondaymonth = fullmoon(year)
+function fullMoonAfterEquinox(dayMonthYear) {
+  var fullmoondaymonth = fullmoon(dayMonthYear[2])
   var increment=0;
-  while (fullmoondaymonth[1] < eqxdaymonth[1] || (fullmoondaymonth[1] == eqxdaymonth[1] && fullmoondaymonth[0] < eqxdaymonth[0])) {//test whether full moon is after equinox
+  while (fullmoondaymonth[1] < dayMonthYear[1] || (fullmoondaymonth[1] == dayMonthYear[1] && fullmoondaymonth[0] < dayMonthYear[0])) {//test whether full moon is after equinox
     fullmoondaymonth=fullmoon(year+(increment+=28/30*1/12));//increment in units of lunar orbital period in years
   }
   return fullmoondaymonth;
 }
 
-function daysBetween(date1, date2) {
-  var d1 = new Date(date1);
-  var d2 = new Date(date2);
+function daysBetween(d1, d2) {
   var t1 = d1.getTime();
   var t2 = d2.getTime();
   var diff = t2 - t1;
@@ -99,10 +97,10 @@ for (var year = 1583; year <= 3000; year++) {
   var ecclesiasticalEasterDate = new Date(year, easterMonthDay[0], easterMonthDay[1]);
 
   // Easter date (astronomical algorithm)
-  var equinoxDayMonth = vernalequ(year);
-  var fullMoonDayMonth = fullMoonAfterEquinox(equinoxDayMonth, year);
+  var equinoxDayMonthYear = vernalequ(year);
+  var fullMoonDayMonth = fullMoonAfterEquinox(equinoxDayMonthYear);
   var astronomicalEasterDate = getNextSunday(fullMoonDayMonth);
 
-  console.log(year, daysBetween(astronomicalEasterDate, ecclesiasticalEasterDate));
+  console.log(daysBetween(astronomicalEasterDate, ecclesiasticalEasterDate));
 }
 
